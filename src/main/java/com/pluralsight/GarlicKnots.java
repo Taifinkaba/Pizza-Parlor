@@ -2,10 +2,12 @@ package com.pluralsight;
 
 import java.math.BigDecimal;
 
-public class GarlicKnots {
+public class GarlicKnots extends Product{
     private int quantity;
+    private static final BigDecimal UNIT_PRICE = new BigDecimal("1.50");
 
-    public static void GarlicKnots(int quantity) {
+    public GarlicKnots(int quantity) {
+        super("Garlic Knots");
         this.quantity = quantity;
     }
 
@@ -17,4 +19,13 @@ public class GarlicKnots {
         this.quantity = quantity;
     }
 
+    @Override
+    public String getDescription() {
+        return getName() + " " + quantity + "| $" +getPrice();
+    }
+
+    @Override
+    public BigDecimal getPrice() {
+        return UNIT_PRICE.multiply(BigDecimal.valueOf(quantity));
+    }
 }
