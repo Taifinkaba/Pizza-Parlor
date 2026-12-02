@@ -68,17 +68,17 @@ public class Pizza extends Product{
 
     // toppings
     public ArrayList<Topping> getToppings() {
-        return toppings;
+        return new ArrayList<>(toppings);
     }
 
     // sauces
     public ArrayList<SauceType> getSauces() {
-        return sauces;
+        return new ArrayList<>(sauces);
     }
 
     // sides
     public ArrayList<SideType> getSides() {
-        return sides;
+        return new ArrayList<>(sides);
     }
 
     // add toppings - comparing topping types to avoid duplicates
@@ -92,7 +92,7 @@ public class Pizza extends Product{
         toppings.add(topping);
     }
 
-    // add sauces - could also use .contain
+    // add sauces - comparing sauce to avoid duplicates
     public void addSauce(SauceType sauce) {
         for (SauceType s : sauces){
             if (s == sauce){
@@ -103,7 +103,7 @@ public class Pizza extends Product{
         sauces.add(sauce);
     }
 
-    // add sides - could also use .contain
+    // add sides - comparing side to avoid duplicates
     public void addSide(SideType side) {
         for (SideType s : sides){
             if (s == side){
