@@ -55,5 +55,50 @@ public class PizzaApplication {
         System.out.println(pizza.getDescription());
         System.out.println("-------------------------------");
 
+        // test empty order
+        TotalOrder order = new TotalOrder();
+
+        System.out.println("Has Products: " + order.hasProducts());
+        System.out.println("Order Total: $" + order.getTotal());
+        System.out.println("-------------------------------");
+
+        // test add drinks
+        Drink drink1 = new Drink(DrinkSize.MEDIUM, DrinkFlavor.SPRITE);
+        Drink drink2 = new Drink(DrinkSize.LARGE, DrinkFlavor.COCA_COLA);
+
+        order.addDrink(drink1);
+        System.out.println("Order Total: $" + order.getTotal());
+
+        order.addDrink(drink2);
+        System.out.println("Order Total: $" + order.getTotal());
+        System.out.println("-------------------------------");
+
+        // test add garlic knot
+        GarlicKnots garlicKnots = new GarlicKnots(2);
+
+        order.addGarlicKnots(garlicKnots);
+
+        System.out.println("Order Total: $" + order.getTotal());
+        System.out.println("-------------------------------");
+
+        // test add pizza
+        order.addPizza(pizza);
+
+        System.out.println("Order Total: $" + order.getTotal());
+        System.out.println("-------------------------------");
+
+        // test order description
+        System.out.println(order.getDescription());
+        System.out.println("-------------------------------");
+
+        // test cancel order
+        System.out.println("Has Products: " + order.hasProducts());
+
+        order.cancelOrder();
+
+        System.out.println("Has Products: " + order.hasProducts());
+        System.out.println("Order Total: $" + order.getTotal());
+        System.out.println("-------------------------------");
+
     }
 }
