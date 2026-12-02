@@ -71,17 +71,9 @@ public class Pizza extends Product{
         return toppings;
     }
 
-    public void setToppings(ArrayList<Topping> toppings) {
-        this.toppings = toppings;
-    }
-
     // sauces
     public ArrayList<SauceType> getSauces() {
         return sauces;
-    }
-
-    public void setSauces(ArrayList<SauceType> sauces) {
-        this.sauces = sauces;
     }
 
     // sides
@@ -89,11 +81,7 @@ public class Pizza extends Product{
         return sides;
     }
 
-    public void setSides(ArrayList<SideType> sides) {
-        this.sides = sides;
-    }
-
-    // add toppings - not using .contain because 2 parameters exist
+    // add toppings - comparing topping types to avoid duplicates
     public void addTopping(Topping topping) {
         for (Topping t : toppings){
             if (t.getType() == topping.getType()){
@@ -175,7 +163,7 @@ public class Pizza extends Product{
         }
 
         // pizza price
-        description += "\nPrices: $" + getPrice();
+        description += "\nPrice: $" + getPrice();
 
         // return it combined
         return description;
