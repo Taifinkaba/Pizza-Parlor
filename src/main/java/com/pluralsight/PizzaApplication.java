@@ -1,7 +1,6 @@
 package com.pluralsight;
 
-import com.pluralsight.enums.PizzaSize;
-import com.pluralsight.enums.ToppingType;
+import com.pluralsight.enums.*;
 
 import java.util.Scanner;
 
@@ -32,6 +31,28 @@ public class PizzaApplication {
 
         System.out.println(onions.getDescription());
         System.out.println(onions.getPrice(PizzaSize.MEDIUM));
+        System.out.println("-------------------------------");
+
+        // test pizza class
+        // pizza
+        Pizza pizza = new Pizza(PizzaSize.MEDIUM, CrustType.REGULAR, true);
+
+        // base price
+        System.out.println("Base Price: $" + pizza.getPrice());
+
+        // add toppings
+        pizza.addTopping(new Topping(ToppingType.PEPPERONI, true));
+        pizza.addTopping(new Topping(ToppingType.MOZZARELLA, false));
+        pizza.addTopping(new Topping(ToppingType.ONIONS, false));
+
+        // add sauces
+        pizza.addSauce(SauceType.MARINARA);
+
+        // add sides
+        pizza.addSide(SideType.RED_PEPPER);
+
+        // test description and price
+        System.out.println(pizza.getDescription());
         System.out.println("-------------------------------");
 
     }
