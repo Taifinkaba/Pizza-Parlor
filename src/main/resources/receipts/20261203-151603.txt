@@ -1,0 +1,24 @@
+========================================PIZZA PARLOR=========================================
+Date and Time: 2026-12-03 15:16:03
+Order Details:
+ Drink MEDIUM| SPRITE| $2.50
+--------------------------
+ Drink LARGE| COCA_COLA| $3.00
+--------------------------
+ Garlic Knots 2| $3.00
+--------------------------
+ Pizza MEDIUM | REGULAR
+Stuffed Crust: true
+Toppings: 
+ PEPPERONI (Add-On)
+ MOZZARELLA
+ ONIONS
+Sauces: 
+ MARINARA
+Sides: 
+ RED_PEPPER
+Price: $16.50
+--------------------------
+Order Total: $25.00
+===============================
+Thank You For Visiting! Waddle On!

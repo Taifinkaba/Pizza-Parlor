@@ -91,6 +91,11 @@ public class PizzaApplication {
         System.out.println(order.getDescription());
         System.out.println("-------------------------------");
 
+        // test receipt
+        Receipt.saveReceipt(order);
+
+        System.out.println("-------------------------------");
+
         // test cancel order
         System.out.println("Has Products: " + order.hasProducts());
 

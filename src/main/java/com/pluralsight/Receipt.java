@@ -1,8 +1,11 @@
 package com.pluralsight;
 
+import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
@@ -17,39 +20,52 @@ public class Receipt {
         }
 
         // folder path
-        String folder = "receipts/";
-
-        // create folder
-        File receiptFolder = new File(folder);
-
-        if(!receiptFolder.exists()){
-            if(!receiptFolder.mkdir()){
-                System.out.println("Could not create receipt folder!");
-                return false;
-            }
-        }
+        String folder = "src/main/resources/receipts/";
 
         // date and time
-        LocalDate date = LocalDate.now();
-        LocalTime time = LocalTime.now();
+        LocalDateTime dateTime = LocalDateTime.now();
 
         // date and time formatter
-        DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("yyyyMMdd");
-        DateTimeFormatter timeFormat = DateTimeFormatter.ofPattern("HHmmss");
+        DateTimeFormatter dateTimeFormat = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
+        DateTimeFormatter receiptFormat = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
         // file name
-        String fileName = date.format(dateFormat) + "-" + time.format(timeFormat) + ".txt";
+        String fileName = dateTime.format(dateTimeFormat) + ".txt";
 
         try {
-            // create receipt file
-            // check if file exist
-            // write file and buffered
-            // header
-            // date and time
-            // order description
-            // receipt footer
-            // close writer
+            // check if receipt exist
+            File receipt = new File(folder + fileName);
 
+            if(receipt.exists()){
+                System.out.println("Receipt Already Exists, Try Again!");
+                return false;
+            }
+
+            // write file and buffered
+            FileWriter fileWriter = new FileWriter(folder + fileName);
+            BufferedWriter bufferedWriter = new BufferedWriter(fileWriter);
+
+            // header
+            bufferedWriter.write("===============================");
+            bufferedWriter.write("=========PIZZA PARLOR==========");
+            bufferedWriter.write("===============================");
+            bufferedWriter.newLine();
+
+            // date and time
+            bufferedWriter.write("Date and Time: " + dateTime.format(receiptFormat));
+            bufferedWriter.newLine();
+
+            // order description
+            bufferedWriter.write(order.getDescription());
+            bufferedWriter.newLine();
+
+            // receipt footer
+            bufferedWriter.write("===============================");
+            bufferedWriter.newLine();
+            bufferedWriter.write("Thank You For Visiting! Waddle On!");
+
+            // close writer
+            bufferedWriter.close();
 
             System.out.println("Receipt Saved!");
             return true;
