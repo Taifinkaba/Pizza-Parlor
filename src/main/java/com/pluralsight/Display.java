@@ -2,6 +2,7 @@ package com.pluralsight;
 
 import com.pluralsight.enums.*;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Display {
@@ -226,14 +227,229 @@ public class Display {
         Pizza pizza = new Pizza(size, crust, stuffedCrust);
 
         // add toppings
+        toppingScreenLoop(myScanner, pizza);
+
         // add sauces
+        sauceScreenLoop(myScanner, pizza);
+
         // add sides
+        sideScreenLoop(myScanner, pizza);
 
         // add pizza to order
         order.addPizza(pizza);
 
         System.out.println("Pizza Added!");
     }
+
+    // display topping screen
+    public static void toppingScreen() {
+        System.out.println("""
+            ================================
+                        TOPPINGS
+            ================================
+            1) Meat Toppings
+            2) Cheese Toppings
+            3) Regular Toppings
+            0) Done
+            """);
+    }
+
+    // topping screen loop
+    public static void toppingScreenLoop(Scanner myScanner, Pizza pizza) {
+        boolean run = true;
+
+        while (run) {
+            toppingScreen();
+
+            // user input
+            System.out.println("Enter your choice: ");
+            String input = myScanner.nextLine().trim();
+
+            switch (input) {
+                case "1" -> selectTopping(myScanner, pizza, ToppingCategory.MEAT);
+                case "2" -> selectTopping(myScanner, pizza, ToppingCategory.CHEESE);
+                case "3" -> selectTopping(myScanner, pizza, ToppingCategory.REGULAR);
+                case "0" -> run = false;
+                default -> System.out.println("Invalid option, try again!");
+            }
+        }
+    }
+
+    // select topping
+    public static void selectTopping(Scanner myScanner, Pizza pizza, ToppingCategory category) {
+
+        ArrayList<ToppingType> toppings = new ArrayList<>();
+
+        // get toppings by category
+        for (ToppingType t : ToppingType.values()) {
+            if (t.getCategory() == category) {
+                toppings.add(t);
+            }
+        }
+
+        boolean run = true;
+
+        while (run) {
+            System.out.println("================================");
+            System.out.println(category + " TOPPINGS");
+            System.out.println("================================");
+
+            // display toppings and price
+            for (int i = 0; i < toppings.size(); i++) {
+                Topping topping = new Topping(toppings.get(i), false);
+
+                System.out.println((i + 1) + ") " + topping.getType()
+                        + " - $" + topping.getPrice(pizza.getSize()));
+            }
+
+            System.out.println("0) Done");
+
+            // validate user input
+            System.out.println("Enter your choice: ");
+
+            if (!myScanner.hasNextInt()) {
+                System.out.println("Invalid topping, try again!");
+                myScanner.nextLine();
+                continue;
+            }
+
+            // user input
+            int input = myScanner.nextInt();
+            myScanner.nextLine();
+
+            // done
+            if (input == 0) return;
+
+            // validate topping
+            if (input < 1 || input > toppings.size()) {
+                System.out.println("Invalid topping, try again!");
+                continue;
+            }
+
+            // selected topping
+            ToppingType type = toppings.get(input - 1);
+
+            // select extra topping
+            boolean extra = selectExtraTopping(myScanner, pizza, type);
+
+            // create topping
+            Topping topping = new Topping(type, extra);
+
+            // add topping to pizza
+            pizza.addTopping(topping);
+        }
+    }
+
+    // select extra topping
+    public static boolean selectExtraTopping(Scanner myScanner, Pizza pizza, ToppingType type) {
+
+        Topping regularTopping = new Topping(type, false);
+        Topping extraTopping = new Topping(type, true);
+
+        while (true) {
+            System.out.println("================================");
+            System.out.println(type);
+            System.out.println("================================");
+
+            System.out.println("1) Regular - $" + regularTopping.getPrice(pizza.getSize()));
+            System.out.println("2) Add-On  - $" + extraTopping.getPrice(pizza.getSize()));
+
+            // user input
+            System.out.println("Enter your choice: ");
+            String input = myScanner.nextLine().trim();
+
+            // check selection
+            if (input.equals("1")) return false;
+            if (input.equals("2")) return true;
+
+            System.out.println("Invalid option, try again!");
+        }
+    }
+
+    // display sauce screen
+    public static void sauceScreen() {
+        System.out.println("""
+            ================================
+                         SAUCES
+            ================================
+            1) Marinara
+            2) Alfredo
+            3) Pesto
+            4) BBQ
+            5) Buffalo
+            6) Olive Oil
+            0) Done
+            """);
+    }
+
+    // sauce screen loop
+    public static void sauceScreenLoop(Scanner myScanner, Pizza pizza) {
+        boolean run = true;
+
+        while (run) {
+            sauceScreen();
+
+            // user input
+            System.out.println("Enter your choice: ");
+            String input = myScanner.nextLine().trim();
+
+            switch (input) {
+                case "1" -> pizza.addSauce(SauceType.MARINARA);
+                case "2" -> pizza.addSauce(SauceType.ALFREDO);
+                case "3" -> pizza.addSauce(SauceType.PESTO);
+                case "4" -> pizza.addSauce(SauceType.BBQ);
+                case "5" -> pizza.addSauce(SauceType.BUFFALO);
+                case "6" -> pizza.addSauce(SauceType.OLIVE_OIL);
+                case "0" -> run = false;
+                default -> System.out.println("Invalid sauce, try again!");
+            }
+        }
+    }
+
+    // display side screen
+    public static void sideScreen() {
+        System.out.println("""
+            ================================
+                         SIDES
+            ================================
+            1) Red Pepper
+            2) Parmesan
+            0) Done
+            """);
+    }
+
+    // side screen loop
+    public static void sideScreenLoop(Scanner myScanner, Pizza pizza) {
+        boolean run = true;
+
+        while (run) {
+            sideScreen();
+
+            // user input
+            System.out.println("Enter your choice: ");
+            String input = myScanner.nextLine().trim();
+
+            switch (input) {
+                case "1" -> pizza.addSide(SideType.RED_PEPPER);
+                case "2" -> pizza.addSide(SideType.PARMESAN);
+                case "0" -> run = false;
+                default -> System.out.println("Invalid side, try again!");
+            }
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // display garlic knots screen
     public static void garlicKnotsScreen() {
