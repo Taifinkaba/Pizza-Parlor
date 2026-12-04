@@ -237,7 +237,7 @@ Pizza-Parlor/
 The class diagram shows how the classes, interfaces,
 and enums in Pizza Parlor relate to one another.
 
-![UML Class Diagram](src/UML/Pizza-Parlor-UML.png)
+![UML Class Diagram](src/images/Pizza-Parlor-UML.png)
 
 ## Usage
 
@@ -462,7 +462,7 @@ I also created JUnit test cases so that I could test the classes without having 
 4. Select Run All Tests.
 
 **Test Status: All JUnit tests passed.**
-
+![JUnit Test Results](src/images/PizzaParlorTestCases.png)
 ---
 
 ## Development Process
