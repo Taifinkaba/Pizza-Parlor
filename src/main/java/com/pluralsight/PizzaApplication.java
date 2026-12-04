@@ -1,7 +1,5 @@
 package com.pluralsight;
 
-import com.pluralsight.enums.*;
-
 import java.util.Scanner;
 
 public class PizzaApplication {
