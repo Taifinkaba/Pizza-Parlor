@@ -230,6 +230,14 @@ Pizza-Parlor/
 | Receipt | Creates and saves receipts |
 
 ---
+---
+
+## UML Class Diagram
+
+The class diagram shows how the classes, interfaces,
+and enums in Pizza Parlor relate to one another.
+
+![UML Class Diagram](src/UML/Pizza-Parlor-UML.png)
 
 ## Usage
 
