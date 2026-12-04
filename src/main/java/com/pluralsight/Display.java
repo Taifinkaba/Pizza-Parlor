@@ -83,7 +83,7 @@ public class Display {
                 case "1" -> addPizza(myScanner, order);
                 case "2" -> addDrink(myScanner, order);
                 case "3" -> addGarlicKnots(myScanner, order);
-                case "4" -> System.out.println("Checkout");
+                case "4" -> run = !checkoutScreenLoop(myScanner, order);
                 case "0" -> {
                     order.cancelOrder();
                     System.out.println("Order canceled!");
@@ -438,19 +438,6 @@ public class Display {
         }
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
     // display garlic knots screen
     public static void garlicKnotsScreen() {
         System.out.println("""
@@ -614,7 +601,60 @@ public class Display {
         System.out.println("Drink Added!");
     }
 
+    // display checkout screen
+    public static void checkoutScreen(TotalOrder order) {
+        System.out.println("""
+            ================================
+                        CHECKOUT
+            ================================
+            """);
 
+        // display order
+        System.out.println(order.getDescription());
+
+        System.out.println("""
+            ================================
+            1) Confirm Order
+            0) Cancel Order
+            """);
+    }
+
+    // checkout screen loop
+    public static boolean checkoutScreenLoop(Scanner myScanner, TotalOrder order) {
+
+        // check if order has products
+        if (!order.hasProducts()) {
+            System.out.println("Your order is empty!");
+            return false;
+        }
+
+        while (true) {
+            checkoutScreen(order);
+
+            // user input
+            System.out.println("Enter your choice: ");
+            String input = myScanner.nextLine().trim();
+
+            switch (input) {
+                case "1" -> {
+                    // save receipt
+                    if (Receipt.saveReceipt(order)) {
+                        System.out.println("Order Confirmed!");
+                        System.out.println("Thank You For Visiting! Waddle On!");
+                        return true;
+                    }
+
+                    System.out.println("Unable to complete order, try again!");
+                }
+                case "0" -> {
+                    order.cancelOrder();
+                    System.out.println("Order canceled!");
+                    return true;
+                }
+                default -> System.out.println("Invalid option, try again!");
+            }
+        }
+    }
 
 
 
