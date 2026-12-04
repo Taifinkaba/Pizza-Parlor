@@ -79,7 +79,7 @@ public class Display {
             String input = myScanner.nextLine().trim();
 
             switch (input) {
-                case "1" -> System.out.println("Add Pizza");
+                case "1" -> addPizza(myScanner, order);
                 case "2" -> addDrink(myScanner, order);
                 case "3" -> addGarlicKnots(myScanner, order);
                 case "4" -> System.out.println("Checkout");
@@ -91,6 +91,148 @@ public class Display {
                 default -> System.out.println("Invalid option, try again!");
             }
         }
+    }
+
+    // display pizza size screen
+    public static void pizzaSizeScreen() {
+        System.out.println("""
+            ================================
+                       PIZZA SIZE
+            ================================
+            1) Personal 8" - $8.50
+            2) Medium 12"  - $12.00
+            3) Large 16"   - $16.50
+            0) Cancel
+            """);
+    }
+
+    // select pizza size
+    public static PizzaSize selectPizzaSize(Scanner myScanner) {
+
+        while (true) {
+            pizzaSizeScreen();
+
+            // user input
+            System.out.println("Enter your choice: ");
+            String input = myScanner.nextLine().trim();
+
+            PizzaSize size = switch (input) {
+                case "1" -> PizzaSize.PERSONAL;
+                case "2" -> PizzaSize.MEDIUM;
+                case "3" -> PizzaSize.LARGE;
+                default -> null;
+            };
+
+            // cancel
+            if (input.equals("0")) return null;
+
+            // check size
+            if (size != null) return size;
+
+            System.out.println("Invalid size, try again!");
+        }
+    }
+
+    // display pizza crust screen
+    public static void pizzaCrustScreen() {
+        System.out.println("""
+            ================================
+                       PIZZA CRUST
+            ================================
+            1) Thin
+            2) Regular
+            3) Thick
+            4) Cauliflower
+            0) Cancel
+            """);
+    }
+
+    // select pizza crust
+    public static CrustType selectPizzaCrust(Scanner myScanner) {
+
+        while (true) {
+            pizzaCrustScreen();
+
+            // user input
+            System.out.println("Enter your choice: ");
+            String input = myScanner.nextLine().trim();
+
+            CrustType crust = switch (input) {
+                case "1" -> CrustType.THIN;
+                case "2" -> CrustType.REGULAR;
+                case "3" -> CrustType.THICK;
+                case "4" -> CrustType.CAULIFLOWER;
+                default -> null;
+            };
+
+            // cancel
+            if (input.equals("0")) return null;
+
+            // check crust
+            if (crust != null) return crust;
+
+            System.out.println("Invalid crust, try again!");
+        }
+    }
+
+    // display stuffed crust screen
+    public static void stuffedCrustScreen() {
+        System.out.println("""
+            ================================
+                      STUFFED CRUST
+            ================================
+            1) Yes
+            0) No
+            """);
+    }
+
+    // select stuffed crust
+    public static boolean selectStuffedCrust(Scanner myScanner) {
+
+        while (true) {
+            stuffedCrustScreen();
+
+            // user input
+            System.out.println("Enter your choice: ");
+            String input = myScanner.nextLine().trim();
+
+            // check selection
+            if (input.equals("1")) return true;
+            if (input.equals("0")) return false;
+
+            System.out.println("Invalid option, try again!");
+        }
+    }
+
+    // add pizza
+    public static void addPizza(Scanner myScanner, TotalOrder order) {
+
+        // select pizza size
+        PizzaSize size = selectPizzaSize(myScanner);
+
+        // cancel
+        if (size == null) return;
+
+        // select pizza crust
+        CrustType crust = selectPizzaCrust(myScanner);
+
+        // cancel
+        if (crust == null) return;
+
+        // select stuffed crust
+        boolean stuffedCrust = selectStuffedCrust(myScanner);
+
+        // create pizza
+        Pizza pizza = new Pizza(size, crust, stuffedCrust);
+
+        // add toppings
+        // add sauces
+        // add sides
+
+        // add pizza to order
+        order.addPizza(pizza);
+
+        System.out.println("Pizza Added!");
     }
 
     // display garlic knots screen
