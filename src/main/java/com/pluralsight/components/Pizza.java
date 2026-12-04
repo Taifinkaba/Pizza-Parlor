@@ -1,4 +1,4 @@
-package com.pluralsight;
+package com.pluralsight.components;
 
 import com.pluralsight.enums.CrustType;
 import com.pluralsight.enums.PizzaSize;
@@ -8,7 +8,7 @@ import com.pluralsight.enums.SideType;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 
-public class Pizza extends Product{
+public class Pizza extends Product {
     // prices
     private static final BigDecimal PIZZA_PERSONAL_PRICE = new BigDecimal("8.50");
     private static final BigDecimal PIZZA_MEDIUM_PRICE = new BigDecimal("12.00");

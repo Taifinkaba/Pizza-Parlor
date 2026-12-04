@@ -1,5 +1,7 @@
 package com.pluralsight;
 
+import com.pluralsight.components.Pizza;
+import com.pluralsight.components.Topping;
 import com.pluralsight.enums.*;
 import org.junit.jupiter.api.Test;
 

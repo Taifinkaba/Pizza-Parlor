@@ -1,4 +1,4 @@
-package com.pluralsight;
+package com.pluralsight.components;
 
 import com.pluralsight.enums.PizzaSize;
 import com.pluralsight.enums.ToppingCategory;

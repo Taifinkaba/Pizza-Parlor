@@ -1,4 +1,4 @@
-package com.pluralsight;
+package com.pluralsight.components;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

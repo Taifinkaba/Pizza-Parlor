@@ -1,4 +1,6 @@
-package com.pluralsight;
+package com.pluralsight.components;
+
+import com.pluralsight.MenuItem;
 
 public abstract class Product implements MenuItem {
     private String name;

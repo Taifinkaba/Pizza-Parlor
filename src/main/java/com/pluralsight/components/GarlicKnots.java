@@ -1,8 +1,8 @@
-package com.pluralsight;
+package com.pluralsight.components;
 
 import java.math.BigDecimal;
 
-public class GarlicKnots extends Product{
+public class GarlicKnots extends Product {
     private int quantity;
     private static final BigDecimal UNIT_PRICE = new BigDecimal("1.50");
 

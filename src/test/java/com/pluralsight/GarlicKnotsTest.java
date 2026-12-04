@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import com.pluralsight.components.GarlicKnots;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
