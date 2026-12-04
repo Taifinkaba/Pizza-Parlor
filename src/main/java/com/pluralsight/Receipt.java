@@ -4,9 +4,7 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
 public class Receipt {
@@ -47,7 +45,9 @@ public class Receipt {
 
             // header
             bufferedWriter.write("===============================");
+            bufferedWriter.newLine();
             bufferedWriter.write("=========PIZZA PARLOR==========");
+            bufferedWriter.newLine();
             bufferedWriter.write("===============================");
             bufferedWriter.newLine();
 
