@@ -485,7 +485,8 @@ I wanted to make sure the products, pricing, and order management worked before 
 
 I used GitHub Projects to organize the tasks I needed to complete and Git commits to keep track of my progress throughout development.
 
-[View Commit History](https://github.com/Taifinkaba/Pizza-Parlor/commits/main/)
+- [View Project Board](https://github.com/users/Taifinkaba/projects/2/views/1)
+- [View Commit History](https://github.com/Taifinkaba/Pizza-Parlor/commits/main/)
 
 ---
 
